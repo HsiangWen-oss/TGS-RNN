@@ -3,8 +3,15 @@ AGENT_REVIEW.md
 /RELEASE_REVIEW.zh-TW.md
 TGS-RNN v1.0 Technical Report_zh-TW.pdf
 /docs/TGS-RNN-Technical-Report-zh-TW.docx
-/HAR/
-/physionet2012/
+/HAR/duv_person_activity.py
+/HAR/duv_utils.py
+/HAR/TGSRNN.py
+/physionet2012/duv_physionet.py
+/physionet2012/duv_physionet_ab.py
+/physionet2012/duv_utils.py
+/physionet2012/readme_physionet.txt
+/physionet2012/TGSRNN.py
+/physionet2012/physionet2012/
 /requirements-local.txt
 /01XOR/TGSRNN.py
 /01XOR/irregular_sampled_datasets.py

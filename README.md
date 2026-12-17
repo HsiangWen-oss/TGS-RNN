@@ -61,7 +61,7 @@ The activation options are `silu`, `relu`, `tanh`, `gelu` and `identity`. At zer
 
 ## Experiments
 
-The commands below run from the project root. Both experiments generate synthetic data locally.
+Run the commands below from the project root. XOR and Toy Periodic generate synthetic data locally.
 
 ### Dense and event-based XOR
 
@@ -93,6 +93,32 @@ The scripts generate 1,000 trajectories, use an 80/20 split, and subsample 30 ob
 
 Both scripts use 150 epochs, a batch size of 100, hidden width 64, a two-layer 128-unit tanh backbone and Adamax with initial LR 0.01. The TGS-RNN run enables rotation and uses kernel size 2. Use `--causal-kernel-size 64` to try a larger window. Logs, checkpoints and plots are generated under `toy_periodic_dataset/`.
 
+### Person Activity (HAR)
+
+Install the real-data experiment dependencies. For CUDA, install matching PyTorch and torchvision builds first.
+
+```sh
+python -m pip install -r requirements-har-physionet.txt
+python HAR/train_person_activity_tgsrnn.py --accelerator auto
+python HAR/train_person_activity_cfc.py --model cfc --accelerator auto
+```
+
+The loader downloads `ConfLongDemo_JSI.txt` on first use. You can also place that file in `HAR/data/PersonActivity/PersonActivity/raw/`. The scripts use overlapping 50-step windows with stride 25, a random 80/20 window split, and resampling within each split. The default command runs one training job. Use `--accelerator cpu` or `--accelerator gpu` to choose a device. [UCI Localization Data for Person Activity](https://archive.ics.uci.edu/dataset/196/localization+data+for+person+activity)
+
+### PhysioNet 2012
+
+Install `requirements-har-physionet.txt` as above. Download the data before starting either trainer.
+
+```sh
+python physionet2012/downloadfile_full_8000.py
+python physionet2012/train_physio_tgsrnn.py
+python physionet2012/train_physio_cfc.py
+```
+
+For a manual download, extract the official Set A and Set B archives into `physionet2012/physionet2012/set-a/` and `physionet2012/physionet2012/set-b/`. Put `Outcomes-a.txt` and `Outcomes-b.txt` in `physionet2012/physionet2012/`. Set A supplies the training data and normalization statistics. Set B is used for held-out AUROC. Each command trains five times, using one CUDA device when available and falling back to CPU. [PhysioNet/CinC Challenge 2012](https://physionet.org/content/challenge-2012/1.0.0/)
+
+Both real-data benchmarks use loaders written for this repository. Raw datasets, processed caches, and checkpoints stay local. [Third-party notices and dataset terms](THIRD_PARTY_NOTICES.md)
+
 ### Results
 
 I obtained the TGS-RNN results by training with the `TGSRNN` implementation after clearing the old caches. The full experiments were not rerun for this release.
@@ -106,8 +132,6 @@ I obtained the TGS-RNN results by training with the `TGSRNN` implementation afte
 | Toy Periodic | Test MSE | 0.0229 | 0.0674 (kernel 2), 0.0194 (kernel 64) |
 
 The technical report includes the full results, experimental protocols, and limitations. [Technical report](docs/technical-report.zh-TW.md#實驗紀錄)
-
-The Person Activity and PhysioNet data adapters and their dependent scripts are outside the release candidate while upstream redistribution terms are unresolved. [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 ## Verification
 
@@ -127,9 +151,12 @@ The core self-test checks scan equivalence, causality, gradients and the learned
 TGSRNN.py                 Core model and self-test
 01XOR/                    XOR trainers and TensorFlow CfC implementation
 toy_periodic_dataset/     Generator, dataset helpers and two trainers
+HAR/                      Person Activity loader and two trainers
+physionet2012/            Download utility, Set A/B loader and two trainers
 docs/                     Chinese technical report and architecture diagram
 requirements.txt          PyTorch experiment dependencies
 requirements-cfc-tensorflow.txt
+requirements-har-physionet.txt
 LICENSE                   MIT license for original contributions
 THIRD_PARTY_NOTICES.md    Source history and third-party terms
 licenses/                 Full upstream license texts

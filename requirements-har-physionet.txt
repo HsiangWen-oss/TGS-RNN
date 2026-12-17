@@ -1,0 +1,8 @@
+# Install matching torch and torchvision builds first if using CUDA.
+-r requirements.txt
+torchvision
+scikit-learn
+pytorch-lightning>=2,<3
+torchmetrics
+requests
+beautifulsoup4

@@ -311,7 +311,7 @@ $$
 
 訓練時間涵蓋整個訓練迴圈，包括每輪評估與 checkpoint 儲存。
 
-公開程式包含 XOR 與 Toy Periodic 的實驗腳本。Person Activity 與 PhysioNet 的載入器及相依程式因上游轉載條款待確認而留在本機。[第三方聲明](../THIRD_PARTY_NOTICES.md)
+四組實驗的執行方式見 [README](../README.md#experiments)。Person Activity 與 PhysioNet 以本專案依官方資料格式實作的載入器執行。[第三方聲明與資料集授權](../THIRD_PARTY_NOTICES.md)
 
 ## 驗證環境
 
