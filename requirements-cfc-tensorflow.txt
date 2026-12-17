@@ -1,0 +1,3 @@
+# Optional TensorFlow CfC XOR baseline.
+-r requirements.txt
+tensorflow

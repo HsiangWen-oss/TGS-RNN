@@ -1,0 +1,6 @@
+# TGS-RNN, the PyTorch XOR trainer, and both Toy Periodic trainers.
+# For CUDA, install the platform-specific torch build before installing this file.
+torch
+numpy
+tqdm
+matplotlib
